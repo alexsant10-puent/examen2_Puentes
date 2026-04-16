@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<TabPane prefHeight="215.0" prefWidth="600.0"
+         tabClosingPolicy="UNAVAILABLE"
+         xmlns:fx="http://javafx.com/fxml/1"
+         xmlns="http://javafx.com/javafx/25"
+         fx:controller="co.edu.poli.examen2_Puentes.controlador.ControlForm">
+
+    <tabs>
+
+        <!-- 🔹 TAB CONSULTAR -->
+        <Tab text="Consultar">
+            <content>
+                <AnchorPane prefHeight="180.0" prefWidth="600.0">
+                    <children>
+
+                        <TextField fx:id="txtTarjeta1"
+                                   layoutX="127.0" layoutY="38.0"
+                                   prefWidth="150.0"
+                                   promptText="Número seguro" />
+
+                        <Button fx:id="bttConsulta"
+                                layoutX="314.0" layoutY="38.0"
+                                prefWidth="144.0"
+                                text="Consultar"
+                                mnemonicParsing="false"
+                                onAction="#pressConsulta"/>
+
+                        <TextArea fx:id="txtAreaResultado"
+                                  layoutX="69.0" layoutY="78.0"
+                                  prefHeight="76.0"
+                                  prefWidth="462.0"
+                                  editable="false"/>
+
+                    </children>
+                </AnchorPane>
+            </content>
+        </Tab>
+
+        <!-- 🔹 TAB CREAR -->
+        <Tab text="Crear">
+            <content>
+                <AnchorPane prefHeight="206.0" prefWidth="600.0">
+                    <children>
+
+                        <TextField fx:id="txtTarjeta2"
+                                   layoutX="46.0" layoutY="50.0"
+                                   prefWidth="150.0"
+                                   promptText="Número seguro"/>
+
+                        <DatePicker fx:id="datepk1"
+                                    layoutX="225.0" layoutY="50.0"
+                                    prefWidth="150.0"
+                                    promptText="Fecha Expedición"/>
+
+                        <ComboBox fx:id="cmbAsegurado"
+                                  layoutX="408.0" layoutY="50.0"
+                                  prefWidth="150.0"
+                                  promptText="Asegurado"/>
+
+                        <RadioButton fx:id="radio1"
+                                     layoutX="107.0" layoutY="125.0"
+                                     text="Vehículo"
+                                     mnemonicParsing="false"
+                                     selected="true">
+                            <toggleGroup>
+                                <ToggleGroup fx:id="tipo"/>
+                            </toggleGroup>
+                        </RadioButton>
+
+                        <RadioButton fx:id="radio2"
+                                     layoutX="270.0" layoutY="125.0"
+                                     text="Vida"
+                                     mnemonicParsing="false"
+                                     toggleGroup="$tipo"/>
+
+                        <Button fx:id="bttCreacion"
+                                layoutX="408.0" layoutY="121.0"
+                                prefWidth="150.0"
+                                text="Crear Seguro"
+                                mnemonicParsing="false"
+                                onAction="#pressCreacion"/>
+
+                    </children>
+                </AnchorPane>
+            </content>
+        </Tab>
+
+    </tabs>
+</TabPane>
